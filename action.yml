@@ -1,0 +1,47 @@
+name: "Modelfile Gate"
+description: "Lint Ollama Modelfiles for syntax, parameters, Go templates, secrets, and policy in CI."
+author: "sniplayergamer-hash"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "File or directory path(s) to scan for Modelfiles (comma or newline separated)."
+    required: false
+    default: "."
+  strict:
+    description: "Treat warnings as errors (true/false)."
+    required: false
+    default: "false"
+  require-pinned-tag:
+    description: "Fail if FROM omits a tag or uses :latest (true/false)."
+    required: false
+    default: "false"
+  max-ctx:
+    description: "Optional maximum allowed PARAMETER num_ctx value."
+    required: false
+    default: ""
+  max-system-tokens:
+    description: "Optional maximum estimated token budget for SYSTEM prompt."
+    required: false
+    default: ""
+  ignore:
+    description: "Comma-separated rule IDs to suppress (e.g., MF305,MF104)."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional file path to write a SARIF 2.1.0 report."
+    required: false
+    default: ""
+outputs:
+  ok:
+    description: "Whether all Modelfiles passed (true/false)."
+  files-checked:
+    description: "Total number of Modelfiles linted."
+  errors:
+    description: "Total number of error findings."
+  warnings:
+    description: "Total number of warning findings."
+runs:
+  using: "node20"
+  main: "src/action.mjs"

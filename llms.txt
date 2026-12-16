@@ -1,0 +1,19 @@
+# modelfile-gate
+
+> Zero-dependency Node.js 18+ CLI, library, and GitHub Action to lint Ollama Modelfiles for syntax, parameters, Go templates, hardcoded secrets, invisible Unicode smuggling, and CI policy. 100% offline, no API key required.
+
+## Install & Run
+
+- Run CLI directly from GitHub: `npx github:sniplayergamer-hash/modelfile-gate ./Modelfile`
+- Diff two Modelfiles: `npx github:sniplayergamer-hash/modelfile-gate diff old/Modelfile new/Modelfile --format md`
+- GitHub Action: `uses: sniplayergamer-hash/modelfile-gate@main`
+
+## Docs & Source
+
+- [README](README.md): Full CLI flags, 21-rule reference (MF001-MF306), verified output, GitHub Action workflow, and competitor comparison.
+- [GitHub Action Manifest](action.yml): Native Node 20 GitHub Action inputs and outputs.
+- [Linter Engine](src/linter.mjs): Syntax, parameter, Go template, stop-token alignment, security, and policy rules.
+- [Security Scanners](src/security.mjs): Linear-time secret scanner (redacted hints only), BiDi/invisible Unicode detector, prompt-injection scanner, and path traversal checks.
+- [Structural Diff](src/differ.mjs): Compares FROM, PARAMETER, TEMPLATE, ADAPTER, stop tokens, and SYSTEM prompt token deltas.
+- [Output Formatters](src/formatters.mjs): text, json, sarif (2.1.0), github (workflow-command-escaped), and md.
+- [License](LICENSE): MIT License.

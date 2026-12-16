@@ -1,0 +1,46 @@
+{
+  "name": "modelfile-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and GitHub Action to lint Ollama Modelfiles for syntax, Go templates, secrets, and CI policy.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "modelfile-gate": "./bin/modelfile-gate.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "README.md",
+    "llms.txt",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "ollama",
+    "modelfile",
+    "linter",
+    "local-llm",
+    "ai-security",
+    "github-action",
+    "sarif",
+    "cli",
+    "zero-dependency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sniplayergamer-hash/modelfile-gate.git"
+  },
+  "homepage": "https://github.com/sniplayergamer-hash/modelfile-gate#readme",
+  "bugs": {
+    "url": "https://github.com/sniplayergamer-hash/modelfile-gate/issues"
+  }
+}
